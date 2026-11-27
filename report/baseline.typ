@@ -52,14 +52,14 @@ rt,
 ))
 
 == 資料與預測單位
-#stage[兩段測試樣本｜2014 年]
+#stage[2014 年兩段測試期間｜每局按玩家計數，只納入在同場錦標賽已有前局的玩家。]
 
 #text(size: 0.9em, table(columns: (auto, auto, auto, auto), rt,
 [用時類別], [測試期間], [實際對局], [觀測筆數], rm,
 ..samples.sorted(key: r => time-order.at(r.speed) + r.fold).map(r => ([#time-labels.at(r.speed)], [#r.fold], [#num(r.games)], [#num(r.n)])).flatten(), rt,
 ))
 
-評估限於同場已有前局的玩家。雙方都符合時，同一局留下兩筆紀錄。
+#text(size: 0.88em)[只有一方有前局，該局計 *1 筆*；雙方都有前局，該局計 *2 筆*。#linebreak()因此表中各列的觀測筆數都多於實際對局數，但不到兩倍。]
 
 == 評分基準與近期戰績
 #stage[ordinal logistic regression｜白方結果依序為負、和、勝 @mccullagh1980]
