@@ -4,7 +4,6 @@ import re
 import subprocess
 from pathlib import Path
 
-
 folder = Path(__file__).resolve().parent
 tables = folder.parents[1] / "outputs/tables"
 
@@ -44,44 +43,6 @@ cells["ts"] = "".join(
     f'<td style="color:{verdict(r).replace("#7d8279", "inherit")}">[{float(r["lo"])*1000:+.3f}, {float(r["hi"])*1000:+.3f}]</td></tr>'
     for r in contrast("trueskill", "recent")
 ).replace("-", "−")
-# 兩圖沿用相同橫軸；基準誤差與相對降幅直接標在圖右，不另列表。
-for key, rows, label in (
-    ("recent_plot", recent, "Recent − rating only"),
-    ("player_plot", contrast("slope", "recent"), "Player effects − recent"),
-):
-    marks = []
-    description = []
-    for i, row in enumerate(rows):
-        y = 48 + 36 * i
-        mean, lo, hi = (float(row[k]) * 1000 for k in ("diff", "lo", "hi"))
-        color = verdict(row)
-        marks.append(
-            f'<text x="76" y="{y + 5}" text-anchor="end">{row["speed"]}</text>'
-            f'<path d="M{178 + 92 * lo:.2f},{y} H{178 + 92 * hi:.2f}" stroke="{color}" stroke-width="3"/>'
-            f'<circle cx="{178 + 92 * mean:.2f}" cy="{y}" r="4.5" fill="{color}"/>'
-        )
-        if key == "recent_plot":
-            marks.append(
-                f'<text x="338" y="{y + 5}" text-anchor="end" font-size="14">{float(row["reference_mean"]):.4f}</text>'
-                f'<text x="394" y="{y + 5}" text-anchor="end" font-size="14">−{float(row["reduction_percent"]):.2f}%</text>'
-            )
-        description.append(f'{row["speed"]}: {mean:+.3f}, 95% CI [{lo:+.3f}, {hi:+.3f}].')
-    header = (
-        '<g fill="#624d3c" font-size="12" text-anchor="end"><text x="338" y="24">Base MSE</text>'
-        '<text x="394" y="24">Rel. Δ</text></g>'
-        if key == "recent_plot" else ""
-    )
-    cells[key] = (
-        f'<svg role="img" lang="en" aria-labelledby="{key}-title {key}-desc" viewBox="0 0 396 160"><title id="{key}-title">{label}</title>'
-        f'<desc id="{key}-desc">Difference in score MSE, units of 0.001. {" ".join(description)}</desc>'
-        f'<text x="178" y="20" text-anchor="middle" font-weight="bold">{label}</text>'
-        + header
-        + '<path d="M178,30 V136" stroke="#696e64" stroke-dasharray="3 3"/>'
-        '<path d="M86,136 H270" stroke="#696e64"/>'
-        + "".join(marks)
-        + '<g text-anchor="middle"><text x="86" y="155">−1</text>'
-        '<text x="178" y="155">0</text><text x="270" y="155">+1</text></g></svg>'
-    )
 
 # 情境取老手、後段模型：與海報比較的近況模型同為 aliases.recent，基準同為共同估計。
 scenarios = [
@@ -113,7 +74,38 @@ cells["scenario_plot"] = (
     + "".join(marks) + "</svg>"
 )
 
-
+# 兩欄共用座標尺度，各自列出該次比較的基準誤差與相對變化。
+marks = ['<rect y="104" width="1196" height="54" fill="#e8ecdf"/>']
+for offset, rows in ((0, recent), (598, contrast("slope", "recent"))):
+    marks.append(
+        f'<g transform="translate({offset} 0)" text-anchor="middle" font-size="18">'
+        '<g font-weight="700"><text x="14" y="29" text-anchor="start">Time control</text>'
+        '<text x="260" y="29">Δ MSE</text>'
+        '<text x="453" y="29">Base MSE</text><text x="548" y="29">Δ (%)</text></g>'
+        '<path d="M260 42V214" stroke="#47534a" stroke-width="2" stroke-dasharray="5 4"/>'
+        '<path d="M135 214H385" stroke="#47534a"/>'
+    )
+    for tick in (-1, -0.5, 0, 0.5, 1):
+        x = 260 + 125 * tick
+        marks.append(f'<path d="M{x} 214v6" stroke="#47534a"/><text x="{x}" y="241">{tick:g}</text>')
+    for i, row in enumerate(rows):
+        y = 76 + 55 * i
+        x, lo, hi = (260 + 125000 * float(row[k]) for k in ("diff", "lo", "hi"))
+        color = verdict(row)
+        relative = -float(row["reduction_percent"])
+        marks.append(
+            f'<text x="14" y="{y+7}" text-anchor="start" font-size="21" font-weight="700">{row["speed"]}</text>'
+            f'<path d="M{lo} {y}H{hi} M{lo} {y-7}v14 M{hi} {y-7}v14" stroke="{color}" stroke-width="3"/>'
+            f'<circle cx="{x}" cy="{y}" r="6" fill="{color}"/>'
+            f'<text x="453" y="{y+7}" font-size="20">{float(row["reference_mean"]):.4f}</text>'
+            f'<text x="548" y="{y+7}" font-weight="700" font-size="20">{relative:+.2f}%</text>'
+        )
+    marks.append("</g>")
+cells["forest"] = (
+    '<svg lang="en" viewBox="0 0 1196 248" role="img"><title>Paired differences in score MSE and 95% confidence intervals</title>'
+    '<path d="M0 43H1196 M0 214H1196 M598 0V214" stroke="#b6b4a6"/>'
+    + "".join(marks) + "</svg>"
+)
 
 # 式子交給 Typst 排版，與投影片用同一套數學字型；以 img 嵌入，避免多個 SVG 的 glyph id 相撞。
 # 隱形的 Hg 撐出固定的行高，上下再留 0.3em 讓上下標不被裁掉；行內式子因此能以同一個 vertical-align 對齊基線。
@@ -134,6 +126,7 @@ def math(match):
 
 template = (folder / "poster.template.html").read_text()
 template = re.sub(r"\{\{(math|imath):(.*?)\}\}", math, template)
+
 for key, value in cells.items():
     template = template.replace("{{" + key + "}}", value)
 (folder / "index.html").write_text(template)
