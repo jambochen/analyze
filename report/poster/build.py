@@ -21,7 +21,7 @@ cells["sample"] = "".join(
     f"<tr><td>{label}</td>"
     + "".join(f'<td>{sum(int(r[key]) for r in samples if r["speed"] == speed):,}</td>' for speed in speeds)
     + "</tr>"
-    for label, key in (("實際對局", "games"), ("玩家觀測", "n"))
+    for label, key in (("實際對局", "games"), ("觀測筆數", "n"))
 )
 cells["games"] = f'{sum(int(r["games"]) for r in samples):,}'
 cells["records"] = f'{sum(int(r["n"]) for r in samples):,}'

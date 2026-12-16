@@ -26,7 +26,18 @@
 .evidence th{font-size:13px}
 .evidence .months{grid-template-columns:62px repeat(12,1fr);font-size:13px}
 .evidence .timeline{margin:6px 0}
-.model .ladder p:first-of-type{min-height:4.5em}
+@media print, screen and (min-width:1121px){
+  .ladder{grid-template-rows:auto auto auto auto;row-gap:0}
+  .ladder>div{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0}
+}
+.model .eq{display:flex;align-items:center;justify-content:center;min-height:42px;padding:3px 6px}
+.model .note{margin:5px 0 0}
+.definitions,.definitions>div{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;gap:4px 16px}
+.definitions{border-top:1px solid #c8c3b3;margin:7px 0 0;padding:4px 0 0;font-size:16px}
+.definitions b{font-size:15px;color:#624d3c}
+.definitions img{max-width:100%;height:auto!important}
+@media screen and (max-width:1120px){.definitions,.definitions>div{flex-direction:column}.definitions{gap:12px}}
+
 .limits{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:10px}
 .limits h3{font:700 16px/1.35 "Noto Sans CJK TC",sans-serif;color:#893523}
 .limits p{margin:3px 0 0}
@@ -34,9 +45,12 @@
 @media screen and (max-width:950px){.limits{grid-template-columns:1fr;gap:12px}}
 @media print{
   main{font-size:16px;line-height:1.44}
-  h1{font-size:70px}
-  .sub{margin-top:4px}
-  main .model .ladder p:first-of-type{min-height:4.32em}
+  h1{font-size:66px}
+  .sub{font-size:22px;margin-top:4px}
+  .pawn{height:96px}
+  .strip{height:12px}
+  .model .eq{font-size:19px}
+  .model .note{line-height:1.34}
   main .recommend{margin:5px 0;padding:9px 0}
   main .lead{padding:9px 12px}
   .charts p{min-height:4.32em}
@@ -44,7 +58,6 @@
 }
 @media screen and (max-width:1120px){
   .charts p{min-height:0}.charts,.evidence,.findings,.ladder{grid-template-columns:1fr}
-  .model .ladder p:first-of-type{min-height:0}
   .ladder>div+div{border:none;margin:0;padding:0}
   .forest{overflow:auto}
   .forest svg{min-width:800px}
@@ -60,47 +73,53 @@
   .sub{font-size:15px}.legend{font-size:12px}
 }
 </style><main><header><b>棋譜特刊　／　CHESS NOTES</b><span>統計實務　·　陳力福、陳政博、李宜哲</span></header>
-<div class="hero"><svg class="pawn" viewBox="-40 -100 80 102" aria-hidden="true"><path d="M-12,-68a12,12 0 1 0 24,0a12,12 0 1 0 -24,0zM-16,-56h32a3.5,3.5 0 0 1 0,7h-32a3.5,3.5 0 0 1 0,-7zM-9,-49C-9,-36 -14,-24 -21,-13h42C14,-24 9,-36 9,-49zM-25,-13h50a3,3 0 0 1 3,3v7a3,3 0 0 1 -3,3h-50a3,3 0 0 1 -3,-3v-7a3,3 0 0 1 3,-3z" fill="#faf6ea" stroke="#253e34" stroke-width="3" stroke-linejoin="round"/></svg><div><h1><span>從上一局</span><em>看下一局</em></h1><p class="sub">用局前評分與近期戰績預測西洋棋賽果</p></div><svg class="pawn" viewBox="-40 -100 80 102" aria-hidden="true"><path d="M-12,-68a12,12 0 1 0 24,0a12,12 0 1 0 -24,0zM-16,-56h32a3.5,3.5 0 0 1 0,7h-32a3.5,3.5 0 0 1 0,-7zM-9,-49C-9,-36 -14,-24 -21,-13h42C14,-24 9,-36 9,-49zM-25,-13h50a3,3 0 0 1 3,3v7a3,3 0 0 1 -3,3h-50a3,3 0 0 1 -3,-3v-7a3,3 0 0 1 3,-3z" fill="#253e34" stroke="#253e34" stroke-width="3" stroke-linejoin="round"/></svg></div><svg class="strip" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><rect x="0.00" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="39.34" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="78.69" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="118.03" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="157.38" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="196.72" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="236.07" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="275.41" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="314.75" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="354.10" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="393.44" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="432.79" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="472.13" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="511.48" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="550.82" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="590.16" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="629.51" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="668.85" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="708.20" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="747.54" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="786.89" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="826.23" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="865.57" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="904.92" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="944.26" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="983.61" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1022.95" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1062.30" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1101.64" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1140.98" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1180.33" y="0" width="19.67" height="20" fill="#d9cfb4"/></svg><p class="lead">Lichess 採用 Glicko-2，依雙方分差和對手評分的不確定性估計得分，再按實際得分與預期的落差更新評分。<br>我們用局前資訊預測單局得分，檢驗上一局戰績能否改善預測，並比較各種用時適合的模型。</p>
+<div class="hero"><svg class="pawn" viewBox="-40 -100 80 102" aria-hidden="true"><path d="M-12,-68a12,12 0 1 0 24,0a12,12 0 1 0 -24,0zM-16,-56h32a3.5,3.5 0 0 1 0,7h-32a3.5,3.5 0 0 1 0,-7zM-9,-49C-9,-36 -14,-24 -21,-13h42C14,-24 9,-36 9,-49zM-25,-13h50a3,3 0 0 1 3,3v7a3,3 0 0 1 -3,3h-50a3,3 0 0 1 -3,-3v-7a3,3 0 0 1 3,-3z" fill="#faf6ea" stroke="#253e34" stroke-width="3" stroke-linejoin="round"/></svg><div><h1><span>從上一局</span><em>看下一局</em></h1><p class="sub">局前評分與近期戰績對西洋棋賽果的預測能力</p></div><svg class="pawn" viewBox="-40 -100 80 102" aria-hidden="true"><path d="M-12,-68a12,12 0 1 0 24,0a12,12 0 1 0 -24,0zM-16,-56h32a3.5,3.5 0 0 1 0,7h-32a3.5,3.5 0 0 1 0,-7zM-9,-49C-9,-36 -14,-24 -21,-13h42C14,-24 9,-36 9,-49zM-25,-13h50a3,3 0 0 1 3,3v7a3,3 0 0 1 -3,3h-50a3,3 0 0 1 -3,-3v-7a3,3 0 0 1 3,-3z" fill="#253e34" stroke="#253e34" stroke-width="3" stroke-linejoin="round"/></svg></div><svg class="strip" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><rect x="0.00" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="39.34" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="78.69" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="118.03" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="157.38" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="196.72" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="236.07" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="275.41" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="314.75" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="354.10" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="393.44" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="432.79" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="472.13" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="511.48" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="550.82" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="590.16" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="629.51" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="668.85" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="708.20" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="747.54" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="786.89" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="826.23" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="865.57" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="904.92" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="944.26" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="983.61" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1022.95" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1062.30" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1101.64" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1140.98" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1180.33" y="0" width="19.67" height="20" fill="#d9cfb4"/></svg><p class="lead">本研究以局前評分與近期戰績預測單局得分，並依對局用時比較模型表現。<br>Lichess 的 Glicko-2 評分已反映歷史戰績。我們檢驗加入上一局戰績後，預測誤差能否進一步降低。</p>
 
 <div class="evidence">
-<section><h2>研究樣本與觀測單位</h2><p>我們分析 Lichess 2014 年錦標賽（arena）中列入評分的標準棋對局。雙方都查得到同場上一局，就各記一筆。只有一方查得到，就只記那一方，並標記對手缺少紀錄。測試共 <b>{{games}} 局、{{records}} 筆</b>。</p><table><thead><tr><th></th><th>Bullet 短用時</th><th>Blitz 中用時</th><th>Classical 長用時</th></tr></thead><tbody>{{sample}}</tbody></table><p class="note">按每方可用的思考時間分組，各組分開建模。</p></section>
+<section><h2>研究樣本與觀測單位</h2><p>樣本取自 Lichess 2014 年錦標賽（arena）中列入評分的標準棋對局。每局僅納入在同一場錦標賽有上一局紀錄的棋手，每人計一筆，另標記對手是否缺少紀錄。下半年測試樣本共 <b>{{games}} 局、{{records}} 筆</b>。</p><table><thead><tr><th></th><th>Bullet 短用時</th><th>Blitz 中用時</th><th>Classical 長用時</th></tr></thead><tbody>{{sample}}</tbody></table><p class="note">依每方可用的思考時間分組，各組分別建模。</p></section>
 <section><h2>期望得分與 MSE</h2>
-<p>贏棋得 1 分，和棋得 ½ 分，輸棋得 0 分。開局前先估計勝、和、負的機率，再算出期望得分。</p>
+<p>勝、和、負分別計 1、½、0 分。以局前估計的勝、和、負機率為權重，計算單局期望得分。</p>
 <div class="eq">{{math:hat(s) = P("win") + 1/2 P("draw")}}</div>
-<p>我們用單局得分的 MSE 比較模型。將同一盤棋、同一方的預測配對，逐筆算出兩個模型的平方誤差之差。</p></section>
+<p>各模型均以相同的測試紀錄計算單局得分的均方誤差（MSE），再比較模型間的 MSE 差值。</p></section>
 <section><h2>時間序列交叉驗證</h2>
-<p>用累積資料估計模型，預測接下來三個月。</p>
+<p>逐期延長訓練期，預測下一季的對局。</p>
 <div class="timeline" role="img" aria-label="2014 年，第一段以一至六月訓練，七至九月測試；第二段以一至九月訓練，十至十二月測試。"><div class="months"><b>2014 月份</b><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div><div class="months"><b>第一段</b><i style="grid-column:span 6">訓練</i><strong>測試</strong></div><div class="months"><b>第二段</b><i style="grid-column:span 9">訓練</i><strong>測試</strong></div></div>
-<p>測試期間，評分和戰績逐局更新，模型係數固定。合併兩段測試的逐筆差值取平均，得到 MSE 差值。</p>
-<p class="note">估計信賴區間時，考慮同一棋手多次出賽造成的相關性，包括跨期出賽。</p></section>
+<p>每期沿用訓練時估得的模型，逐局更新評分與戰績。整體 MSE 依兩期所有測試紀錄等權計算。</p>
+<p class="note">估計信賴區間時，考慮同一棋手重複出賽造成的相關性，涵蓋期內及跨期對局。</p></section>
 </div>
 
-<section class="model"><h2>從局前資訊算出預測得分</h2><div class="ladder"><div><h3>評分基準</h3><p>用 ordinal logistic regression 估計白方負、和、勝的機率。樣本包含新手，我們用局前紀錄重建評分的不確定性（rating deviation, RD）。</p><div class="eq">{{math:eta_0 = a(macron(r)) + beta_1 d + beta_2 d macron(r) + beta_3 g(sigma) d}}</div><p class="note">{{imath:d}} 是白方評分減去黑方評分，{{imath:macron(r)}} 為平均評分，{{imath:a(macron(r))}} 為同分時的先手優勢，{{imath:sigma}} 為雙方的 RD，{{imath:g(sigma)}} 隨 RD 增加而下降。</p></div><div><h3>近況修正</h3><p>上一局的賽果和評分變動可以分開用，也可以一起用。訓練時用 BIC 比較這三種做法和評分基準。</p><div class="eq">{{math:eta_1 = eta_0 + f(h_W) - f(h_B)}}</div><p class="note">{{imath:h_W}}、{{imath:h_B}} 分別記錄白、黑雙方在同場錦標賽的上一局戰績。所有棋手共用同一個 {{imath:f}}。</p></div><div><h3>玩家差異</h3><p>我們用廣義線性混合模型（GLMM）在訓練期估計每位棋手的截距和斜率。對局越少，估計值越接近全體平均。</p><div class="eq">{{math:eta_H = eta_1 + (a_i - a_j) + (b_i t_i - b_j t_j)}}{{math:(a_i, b_i)^T ~ cal(N)_2 (0, Sigma)}}</div><p class="note">{{imath:i}}、{{imath:j}} 分別代表白方和黑方。計算 {{imath:t_i}} 時，上一局贏記 1，和或輸記 0，再減去該棋手的局前累積勝率。</p></div></div></section>
+<section class="model"><h2>單局得分預測模型</h2><div class="ladder"><div><h3>評分基準</h3><p>以 ordinal logistic regression 估計白方負、和、勝的機率。各模型以 {{imath:eta}} 表示白方優勢，切點間距隨雙方平均評分改變。</p><div class="eq">{{math:eta_0 = a(macron(r)) + (beta_1 + beta_2 x + beta_3 g(sigma)) d}}</div><p class="note">{{imath:d = (r_W - r_B) \/ 100}}，{{imath:macron(r)}} 為平均評分，{{imath:x = (macron(r) - 1500) \/ 100}}。{{imath:a(macron(r))}} 為同分時的先手優勢，{{imath:g(sigma)}} 隨評分不確定性（rating deviation, RD）增加而下降。</p></div>
+<div><h3>近況模型</h3><p>{{imath:h_W}}、{{imath:h_B}} 分別為白、黑方的同場上一局戰績。各期以 BIC 權衡配適與模型複雜度，比較評分基準及納入賽果、評分變動或兩者的模型。</p><div class="eq">{{math:eta_1 = eta_0 + f(h_W) - f(h_B)}}</div><p class="note">{{imath:f(h) = gamma_1 I("win") + gamma_2 I("draw") + gamma_3 Delta r}}（賽果與評分變動）<br>所有棋手共用係數，以負局為參考組。{{imath:Delta r}} 為相鄰兩局的局前評分變動（每 100 分為一單位）。</p></div>
+<div><h3>棋手差異模型</h3><p>廣義線性混合模型（GLMM）的固定效應 {{imath:eta_F}} 同時納入賽果與評分變動，並與各棋手的隨機截距及斜率聯合估計。</p><div class="eq">{{math:eta_H = eta_F + (a_i + b_i t_i) - (a_j + b_j t_j)}}</div><p class="note">{{imath:(a_k, b_k)^T bar.v Sigma tilde.op cal(N)_2 (bold(0), Sigma)}}，{{imath:k}} 為棋手編號，{{imath:Sigma}} 為共變異數矩陣。{{imath:i}}、{{imath:j}} 分別代表白、黑方。{{imath:t_k}} 為上一局獲勝指標減去該棋手在同一用時下的局前累積勝率。</p></div></div>
+<div class="definitions">
+<div><b>先手優勢</b>{{math:a(macron(r)) = alpha_0 + alpha_1 x + alpha_2 x^2}}</div>
+<div><b>Glicko 衰減函數</b>{{math:g(sigma) = (1 + 3 q^2 sigma^2 \/ pi^2)^(-1\/2), quad q = (ln 10) \/ 400}}{{math:sigma^2 = "RD"_W^2 + "RD"_B^2}}</div>
+</div></section>
 
 <section class="results"><h2>預測結果</h2>
 <div class="charts">
 <div><h3>白方預測得分的變化</h3>
-<p><b>近況模型 − 評分基準（百分點）</b><br>白方剛贏、黑方剛輸時，白方預測得分上升。兩人都剛贏或都剛輸時，調整幅度很小。</p>
+<p><b>近況模型 − 評分基準（百分點）</b><br>各用時與情境均從訓練資料選取一盤代表對局，採用第二期模型計算預測得分。</p>
 <figure class="plot">{{scenario_plot}}<figcaption lang="en">Recent − rating baseline (pp) · Both RD &lt; 110</figcaption></figure>
 </div>
 <div class="errors"><div class="findings"><div>
-<h3>加入上一局戰績，誤差小幅下降</h3>
-<p><b>MSE(共用係數近況模型) − MSE(評分基準)</b><br>合併兩段測試後，三種用時的 MSE 差值和 95% 信賴區間都在零以下。</p>
+<h3>納入上一局戰績後誤差小幅下降</h3>
+<p><b>MSE(近況模型) − MSE(評分基準)</b><br>合併兩期測試結果後，三種用時的 MSE 差值均為負，95% 信賴區間均低於零。</p>
 </div><div>
-<h3>估計個人係數，中用時改善</h3>
-<p><b>MSE(玩家差異模型) − MSE(共用係數近況模型)</b><br>中用時的改善主要在十月至十二月。短用時誤差增加，長用時差異不明確。</p>
+<h3>中用時棋手差異模型的 MSE 較低</h3>
+<p><b>MSE(棋手差異模型) − MSE(近況模型)</b><br>合併兩期測試結果後，短用時的 MSE 顯著較高，中用時顯著較低，長用時差異未達統計顯著。</p>
 </div></div>
 <figure class="forest">{{forest}}</figure>
-<div class="legend" lang="en">Δ MSE (× 10⁻³) · 95% CI · Pooled tests · Negative = lower MSE　<span class="key" style="--c:#3d7a56">CI below 0</span><span class="key" style="--c:#7d8279">CI includes 0</span><span class="key" style="--c:#a13927">CI above 0</span></div>
+<div class="legend" lang="en">Δ MSE (× 10⁻³) · 95% CI · Negative = lower MSE　<span class="key" style="--c:#3d7a56">CI below 0</span><span class="key" style="--c:#7d8279">CI includes 0</span><span class="key" style="--c:#a13927">CI above 0</span></div>
 </div></div></section>
-<section class="aside"><div><h2>TrueSkill 的預測比較</h2>
-<p>TrueSkill 只用 arena 的對手和賽果更新實力分布，不用平台評分和 RD。表中的差值是 TrueSkill 的 MSE 減去共用係數近況模型的 MSE。</p>
-<p><b>短用時和中用時的差異不明確。長用時以近況模型較準。</b></p>
-<p class="note">長用時的和局參數選到了候選範圍的上限。結論限於這次測試的參數範圍和更新方式。</p></div><table><thead><tr><th>用時</th><th>Δ MSE (× 10⁻³)</th><th>95% 信賴區間 (× 10⁻³)</th></tr></thead><tbody>{{ts}}</tbody></table></section>
-<section class="conclusion"><h2>各用時的模型建議</h2><div class="recommend"><article><h3><span>短用時｜</span>共用近況係數</h3><p>兩次用 BIC 選模都保留上一局賽果和評分變動。加上個人係數後，誤差增加。</p></article><article><h3><span>中用時｜</span>保留玩家差異</h3><p>替每位棋手估計隨機截距和斜率，預測比共用近況係數更準。</p></article><article><h3><span>長用時｜</span>共用近況係數</h3><p>近況只看上一局賽果。估計個人係數的好處還不明確。</p></article></div>
+<section class="aside"><div><h2>TrueSkill 與近況模型的預測比較</h2>
+<p>TrueSkill 僅依 arena 的對手與賽果更新實力分布，未使用平台評分與 RD。Δ MSE 為 TrueSkill 的 MSE 減去近況模型的 MSE。</p>
+<p><b>短、中用時差異未達統計顯著，長用時近況模型的 MSE 顯著較低。</b></p>
+<p class="note">以訓練期末月的 log loss 選參數。長用時的和局參數達候選上限。</p></div><table><thead><tr><th>用時</th><th>Δ MSE (× 10⁻³)</th><th>95% 信賴區間 (× 10⁻³)</th></tr></thead><tbody>{{ts}}</tbody></table></section>
+<section class="conclusion"><h2>不同用時的模型選擇建議</h2><div class="recommend"><article><h3><span>短用時｜</span>近況模型</h3><p>納入上一局賽果與評分變動，所有棋手共用係數。</p></article><article><h3><span>中用時｜</span>棋手差異模型</h3><p>納入賽果、評分變動及個人隨機截距與斜率。</p></article><article><h3><span>長用時｜</span>近況模型</h3><p>納入賽果，另標記對手缺少紀錄的情形。</p></article></div>
 <div class="limits note">
-<div><h3>適用範圍</h3><p>上一局的輸贏會影響棋手是否繼續參賽。結果只適用於同場續下的棋手，無法據此推斷輸棋是否導致下一局表現變差，也不足以預警個人連敗。</p></div>
-<div><h3>前瞻驗證</h3><p>另一個近況模型沿用 2014 年上半年估得的係數，在 2015 年 1 月 1 日至 4 月 19 日未用過的 arena 對局上測試。按事先登記的 log loss 比較，短、中用時都優於評分基準。</p></div>
-<div><h3>推論限制</h3><p>我們看過測試結果後才決定只回看一局，並在中用時保留個人係數。這些選擇仍待前瞻驗證。信賴區間未校正多重比較，也未涵蓋重新訓練和選模的變動。</p></div>
+<div><h3>適用範圍</h3><p>上一局賽果影響棋手是否繼續參賽。結果僅適用於同場繼續參賽的棋手，無法據此判定敗局是否導致下一局表現下降。</p></div>
+<div><h3>其他模型的前瞻驗證</h3><p>另一近況模型固定 2014 年上半年估得的係數，預測 2015 年 1 月 1 日至 4 月 19 日未曾使用的 arena 對局。短、中用時的 log loss（事前登記指標）均低於評分基準。</p></div>
+<div><h3>推論限制</h3><p>僅回看一局及中用時採用棋手差異模型，均依測試結果決定，仍待前瞻驗證。信賴區間未經多重比較校正，亦未納入重新訓練與選模的變異。</p></div>
 </div></section>
 <footer><b>資料來源　Lichess 公開對局資料庫</b><span class="references">模型依據　McCullagh (1980) · Glickman (1999, 2022) · Herbrich et al. (2006) · Gee et al. (2025)</span></footer></main></html>
