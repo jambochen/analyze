@@ -19,12 +19,18 @@
 .evidence th{font-size:13px}
 .evidence .months{grid-template-columns:62px repeat(12,1fr);font-size:13px}
 .evidence .timeline{margin:6px 0}
-.model .ladder p:first-of-type{min-height:6em}
+.model .ladder p:first-of-type{min-height:4.5em}
+.limits{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:10px}
+.limits h3{font:700 16px/1.35 "Noto Sans CJK TC",sans-serif;color:#893523}
+.limits p{margin:3px 0 0}
+.evidence .plot svg{font-size:16px}
+.evidence .plot{margin:10px 0 0}
+@media screen and (max-width:950px){.limits{grid-template-columns:1fr;gap:12px}}
 @media print{
   main{font-size:16px;line-height:1.44}
   h1{font-size:70px}
   .sub{margin-top:4px}
-  main .model .ladder p:first-of-type{min-height:5.76em}
+  main .model .ladder p:first-of-type{min-height:4.32em}
   main .recommend{margin:5px 0;padding:9px 0}
   main .lead{padding:9px 12px}
   .legend{font-size:14px}
@@ -47,37 +53,39 @@
   .sub{font-size:15px}.legend{font-size:12px}
 }
 </style><main><header><b>棋譜特刊　／　CHESS NOTES</b><span>統計實務　·　陳力福、陳政博、李宜哲</span></header>
-<div class="hero"><svg class="pawn" viewBox="-40 -100 80 102" aria-hidden="true"><path d="M-12,-68a12,12 0 1 0 24,0a12,12 0 1 0 -24,0zM-16,-56h32a3.5,3.5 0 0 1 0,7h-32a3.5,3.5 0 0 1 0,-7zM-9,-49C-9,-36 -14,-24 -21,-13h42C14,-24 9,-36 9,-49zM-25,-13h50a3,3 0 0 1 3,3v7a3,3 0 0 1 -3,3h-50a3,3 0 0 1 -3,-3v-7a3,3 0 0 1 3,-3z" fill="#faf6ea" stroke="#253e34" stroke-width="3" stroke-linejoin="round"/></svg><div><h1><span>棋逢對手，</span><em>誰佔上風？</em></h1><p class="sub">局前評分與近期戰績如何預測西洋棋賽果</p></div><svg class="pawn" viewBox="-40 -100 80 102" aria-hidden="true"><path d="M-12,-68a12,12 0 1 0 24,0a12,12 0 1 0 -24,0zM-16,-56h32a3.5,3.5 0 0 1 0,7h-32a3.5,3.5 0 0 1 0,-7zM-9,-49C-9,-36 -14,-24 -21,-13h42C14,-24 9,-36 9,-49zM-25,-13h50a3,3 0 0 1 3,3v7a3,3 0 0 1 -3,3h-50a3,3 0 0 1 -3,-3v-7a3,3 0 0 1 3,-3z" fill="#253e34" stroke="#253e34" stroke-width="3" stroke-linejoin="round"/></svg></div><svg class="strip" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><rect x="0.00" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="39.34" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="78.69" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="118.03" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="157.38" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="196.72" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="236.07" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="275.41" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="314.75" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="354.10" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="393.44" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="432.79" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="472.13" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="511.48" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="550.82" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="590.16" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="629.51" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="668.85" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="708.20" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="747.54" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="786.89" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="826.23" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="865.57" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="904.92" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="944.26" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="983.61" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1022.95" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1062.30" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1101.64" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1140.98" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1180.33" y="0" width="19.67" height="20" fill="#d9cfb4"/></svg><p class="lead">在局前評分之外加入雙方上一局的戰績後，三種用時的預測誤差均顯著降低。<br>進一步估計棋手個人的基礎表現與近況係數，只有中用時的預測獲得額外改善。</p>
+<div class="hero"><svg class="pawn" viewBox="-40 -100 80 102" aria-hidden="true"><path d="M-12,-68a12,12 0 1 0 24,0a12,12 0 1 0 -24,0zM-16,-56h32a3.5,3.5 0 0 1 0,7h-32a3.5,3.5 0 0 1 0,-7zM-9,-49C-9,-36 -14,-24 -21,-13h42C14,-24 9,-36 9,-49zM-25,-13h50a3,3 0 0 1 3,3v7a3,3 0 0 1 -3,3h-50a3,3 0 0 1 -3,-3v-7a3,3 0 0 1 3,-3z" fill="#faf6ea" stroke="#253e34" stroke-width="3" stroke-linejoin="round"/></svg><div><h1><span>棋逢對手，</span><em>誰佔上風？</em></h1><p class="sub">局前評分與近期戰績如何預測西洋棋賽果</p></div><svg class="pawn" viewBox="-40 -100 80 102" aria-hidden="true"><path d="M-12,-68a12,12 0 1 0 24,0a12,12 0 1 0 -24,0zM-16,-56h32a3.5,3.5 0 0 1 0,7h-32a3.5,3.5 0 0 1 0,-7zM-9,-49C-9,-36 -14,-24 -21,-13h42C14,-24 9,-36 9,-49zM-25,-13h50a3,3 0 0 1 3,3v7a3,3 0 0 1 -3,3h-50a3,3 0 0 1 -3,-3v-7a3,3 0 0 1 3,-3z" fill="#253e34" stroke="#253e34" stroke-width="3" stroke-linejoin="round"/></svg></div><svg class="strip" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><rect x="0.00" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="39.34" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="78.69" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="118.03" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="157.38" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="196.72" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="236.07" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="275.41" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="314.75" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="354.10" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="393.44" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="432.79" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="472.13" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="511.48" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="550.82" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="590.16" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="629.51" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="668.85" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="708.20" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="747.54" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="786.89" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="826.23" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="865.57" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="904.92" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="944.26" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="983.61" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1022.95" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1062.30" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1101.64" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1140.98" y="0" width="19.67" height="20" fill="#d9cfb4"/><rect x="1180.33" y="0" width="19.67" height="20" fill="#d9cfb4"/></svg><p class="lead">Lichess 採用 Glicko-2，依雙方分差和對手評分的不確定性估計得分，再按實際得分與預期的落差更新評分。<br>評分已經反映了上一局的結果。再看雙方上一局的戰績，能讓下一局的得分預測更準嗎？</p>
 
 <section><div class="findings"><div>
-<h2>上一局資訊顯著降低預測誤差</h2>
-<p><b>MSE(共用係數近況模型) − MSE(評分基準)</b><br>合併兩段測試後，三種用時的 MSE 差值及其 95% 信賴區間均落在零以下。</p>
+<h2>加入上一局戰績，預測誤差小幅下降</h2>
+<p><b>MSE(共用係數近況模型) − MSE(評分基準)</b><br>合併兩段測試後，三種用時的 MSE 都下降，差值的 95% 信賴區間都在零以下。</p>
 </div><div>
-<h2>玩家差異僅在中用時改善預測</h2>
-<p><b>MSE(玩家差異模型) − MSE(共用係數近況模型)</b><br>中用時主要在後段改善，短用時變差，長用時差異尚不明確。</p>
+<h2>估計個人係數後，只有中用時明確改善</h2>
+<p><b>MSE(玩家差異模型) − MSE(共用係數近況模型)</b><br>中用時的改善主要出現在十月至十二月。短用時誤差增加，長用時差異不明確。</p>
 </div></div>
 <figure class="forest">{{forest}}</figure>
 <div class="legend" lang="en">Δ score MSE (× 10⁻³) · 95% CI · Both test periods pooled · Negative values indicate lower error　<span class="key" style="--c:#3d7a56">CI below 0</span><span class="key" style="--c:#7d8279">CI includes 0</span><span class="key" style="--c:#a13927">CI above 0</span></div>
 </section>
 <div class="evidence">
-<section><h2>雙方近況對單局預測的影響</h2>
-<p>相較於評分基準，近況模型在雙方上一局勝負相反時，會調高剛獲勝一方的預測得分。</p>
-<figure class="plot">{{scenario_plot}}<figcaption lang="en">Change in White's predicted score (pp)<br>Both players have reconstructed RD &lt; 110</figcaption></figure>
-<p class="note">調整幅度不代表準確度改善。</p></section>
+<section><h2>白方的預測得分調了多少？</h2>
+<p>白方剛贏、黑方剛輸時，模型調高白方的預測得分。</p>
+<figure class="plot">{{scenario_plot}}<figcaption lang="en">White's score change (pp) · Both RD &lt; 110</figcaption></figure>
+<p class="note">白方預測得分的變化＝近況模型減去評分基準（百分點）。</p></section>
 
-<section><h2>研究樣本與觀測單位</h2><p>採用 Lichess 2014 年標準棋計分錦標賽（arena）。只納入同場有上一局紀錄的棋手，每局計一或兩筆觀測。對手缺少上一局紀錄時以指示變數標記。兩段測試共 <b>{{games}} 局、{{records}} 筆</b>。</p><table><thead><tr><th></th><th>Bullet 短用時</th><th>Blitz 中用時</th><th>Classical 長用時</th></tr></thead><tbody>{{sample}}</tbody></table><p class="note">用時依每方的思考時間分類；三種用時各自估計模型。</p></section>
+<section><h2>研究樣本與觀測單位</h2><p>我們分析 Lichess 2014 年錦標賽（arena）中列入評分的標準棋對局。棋手在同場有上一局紀錄就計一筆，對手缺少紀錄則另做標記。測試共 <b>{{games}} 局、{{records}} 筆</b>。</p><table><thead><tr><th></th><th>Bullet 短用時</th><th>Blitz 中用時</th><th>Classical 長用時</th></tr></thead><tbody>{{sample}}</tbody></table><p class="note">按每方可用的思考時間分組，各組分開建模。</p></section>
 
-<section><h2>兩段時間外驗證</h2><div class="timeline" role="img" aria-label="2014 年，第一段以一至六月訓練，七至九月測試；第二段以一至九月訓練，十至十二月測試。"><div class="months"><b>2014 月份</b><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div><div class="months"><b>第一段</b><i style="grid-column:span 6">訓練</i><strong>測試</strong></div><div class="months"><b>第二段</b><i style="grid-column:span 9">訓練</i><strong>測試</strong></div></div><p>兩段測試均在相同紀錄上逐筆計算損失差。合併估計 95% 信賴區間時，考慮共用棋手造成的相關性。</p><div class="eq">{{math:hat(s) = P("win") + 1/2 P("draw")}}</div><p>實際得分為勝 1、和 ½、負 0。用預測與實際得分的均方誤差（score MSE）衡量準確度。</p></section>
+<section><h2>兩段時間外驗證</h2><div class="timeline" role="img" aria-label="2014 年，第一段以一至六月訓練，七至九月測試；第二段以一至九月訓練，十至十二月測試。"><div class="months"><b>2014 月份</b><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div><div class="months"><b>第一段</b><i style="grid-column:span 6">訓練</i><strong>測試</strong></div><div class="months"><b>第二段</b><i style="grid-column:span 9">訓練</i><strong>測試</strong></div></div><p>逐筆比較兩個模型的平方誤差。合併兩段估計信賴區間時，考慮同一棋手多次出賽造成的相關性。</p><div class="eq">{{math:hat(s) = P("win") + 1/2 P("draw")}}</div><p>贏棋得 1 分，和棋得 ½ 分，輸棋得 0 分。預測與實際得分的均方誤差（score MSE）越小，預測越準。</p></section>
 </div>
 
-<section class="model"><h2>從局前資訊算出預測得分</h2><div class="ladder"><div><h3>評分基準</h3><p>用 ordinal logistic regression 估計白方負、和、勝的機率。樣本包含新手。模型考慮先手、分差與平均評分，並以局前紀錄重建評分不確定性（RD），調節分差的影響。</p><div class="eq">{{math:eta_0 = a(macron(r)) + beta_1 d + beta_2 d macron(r) + beta_3 g(sigma) d}}</div><p class="note">{{imath:d}} 為白減黑的分差，{{imath:macron(r)}} 為平均評分，{{imath:a(macron(r))}} 為同分時的先手優勢，{{imath:sigma}} 為雙方的 RD，{{imath:g(sigma)}} 隨 RD 增加而下降。</p></div><div><h3>近況修正</h3><p>在訓練期用 BIC 比較評分基準與三種做法，分別加入上一局結果、評分變動或兩者。多看一局僅略微改善中用時的賽果機率預測，因此統一回看一局。</p><div class="eq">{{math:eta_1 = eta_0 + f(h_W) - f(h_B)}}</div><p class="note">{{imath:h_W}}、{{imath:h_B}} 為雙方同場上一局的資訊；{{imath:f}} 由所有玩家共用。</p></div><div><h3>玩家差異</h3><p>廣義線性混合模型（GLMM）讓每人有自己的截距與上一局結果斜率；紀錄愈少，愈接近群體平均。個人係數只在訓練期估計。</p><div class="eq">{{math:eta_H = eta_1 + (a_i - a_j) + (b_i t_i - b_j t_j)}}{{math:(a_i, b_i)^T ~ cal(N)_2 (0, Sigma)}}</div><p class="note">{{imath:i}}、{{imath:j}} 為白、黑雙方；{{imath:t_i}} 為上一局是否獲勝減去該玩家先前的累積勝率。</p></div></div></section>
+<section class="model"><h2>從局前資訊算出預測得分</h2><div class="ladder"><div><h3>評分基準</h3><p>用 ordinal logistic regression 估計白方負、和、勝的機率。樣本包含新手，我們用局前紀錄重建評分的不確定性（rating deviation, RD）。</p><div class="eq">{{math:eta_0 = a(macron(r)) + beta_1 d + beta_2 d macron(r) + beta_3 g(sigma) d}}</div><p class="note">{{imath:d}} 是白方評分減去黑方評分，{{imath:macron(r)}} 為平均評分，{{imath:a(macron(r))}} 為同分時的先手優勢，{{imath:sigma}} 為雙方的 RD，{{imath:g(sigma)}} 隨 RD 增加而下降。</p></div><div><h3>近況修正</h3><p>上一局的賽果和評分變動可以分開用，也可以一起用。訓練時用 BIC 比較這三種做法和評分基準。</p><div class="eq">{{math:eta_1 = eta_0 + f(h_W) - f(h_B)}}</div><p class="note">{{imath:h_W}}、{{imath:h_B}} 分別記錄白、黑雙方在同場錦標賽的上一局戰績。所有棋手共用同一個 {{imath:f}}。</p></div><div><h3>玩家差異</h3><p>我們用廣義線性混合模型（GLMM）在訓練期估計每位棋手的截距和斜率。對局越少，估計值越接近全體平均。</p><div class="eq">{{math:eta_H = eta_1 + (a_i - a_j) + (b_i t_i - b_j t_j)}}{{math:(a_i, b_i)^T ~ cal(N)_2 (0, Sigma)}}</div><p class="note">{{imath:i}}、{{imath:j}} 分別代表白方和黑方。計算 {{imath:t_i}} 時，上一局贏記 1，和或輸記 0，再減去該棋手的局前累積勝率。</p></div></div></section>
 
 <section class="aside"><div><h2>TrueSkill 的預測比較</h2>
-<p>TrueSkill 只依 arena 的歷史對手與賽果更新棋手的實力分布，不用平台評分與 RD。表中以 TrueSkill 的 score MSE 減去共用係數近況模型的 score MSE。</p>
-<p><b>短、中用時的差異尚不明確，長用時則以近況模型較準。</b></p>
-<p class="note">長用時的和局參數達候選上限，結論限於本次參數範圍與更新方式。</p></div><table><thead><tr><th>用時</th><th>Δ MSE (× 10⁻³)</th><th>95% 信賴區間 (× 10⁻³)</th></tr></thead><tbody>{{ts}}</tbody></table></section>
-<section class="conclusion"><h2>各用時的模型建議</h2><div class="recommend"><article><h3><span>短用時｜</span>共用近況係數</h3><p>兩段訓練期的 BIC 都選入上一局結果與評分變動。分別估計個人係數後，誤差反而增加。</p></article><article><h3><span>中用時｜</span>保留玩家差異</h3><p>保留棋手的隨機截距與斜率。相較於共用係數模型，只有中用時的誤差明確下降。</p></article><article><h3><span>長用時｜</span>共用近況係數</h3><p>只用上一局結果，不加評分變動。加入玩家差異的增量仍不確定。</p></article></div>
-<p class="note"><b>適用範圍</b>　上一局結果會影響棋手是否續下。預測限於同場實際續下者，不能據此推論因果或預警個人連敗。<br>
-<b>前瞻驗證</b>　另一個加入上一局的模型沿用 2014 年上半年估得的係數。在 2015 年 1 月 1 日至 4 月 19 日未使用的 arena 資料上，短、中用時的 log loss（登記指標）均低於評分基準。<br>
-<b>推論限制</b>　回看一局及中用時保留玩家差異，均在看過測試結果後決定。本次 BIC 選出的模型與玩家差異模型尚未前瞻驗證。區間未校正多重比較，也未涵蓋重訓與選模的不確定性。</p></section>
-<footer><b>資料來源　Lichess 公開對局資料庫</b><span class="references">模型依據　McCullagh (1980) · Glickman (1999) · Herbrich et al. (2006) · Gee et al. (2025)</span></footer></main></html>
+<p>TrueSkill 只用 arena 的對手和賽果更新實力分布，不用平台評分和 RD。表中的差值是 TrueSkill 的 MSE 減去共用係數近況模型的 MSE。</p>
+<p><b>短用時和中用時的差異不明確。長用時以近況模型較準。</b></p>
+<p class="note">長用時的和局參數選到了候選範圍的上限。結論限於這次測試的參數範圍和更新方式。</p></div><table><thead><tr><th>用時</th><th>Δ MSE (× 10⁻³)</th><th>95% 信賴區間 (× 10⁻³)</th></tr></thead><tbody>{{ts}}</tbody></table></section>
+<section class="conclusion"><h2>各用時的模型建議</h2><div class="recommend"><article><h3><span>短用時｜</span>共用近況係數</h3><p>兩次用 BIC 選模都保留上一局賽果和評分變動。加上個人係數後，誤差增加。</p></article><article><h3><span>中用時｜</span>保留玩家差異</h3><p>替每位棋手估計隨機截距和斜率，預測比共用近況係數更準。</p></article><article><h3><span>長用時｜</span>共用近況係數</h3><p>近況只看上一局賽果。估計個人係數的好處還不明確。</p></article></div>
+<div class="limits note">
+<div><h3>適用範圍</h3><p>上一局的輸贏會影響棋手是否繼續參賽。結果只適用於同場續下的棋手，無法據此推斷輸棋是否導致下一局表現變差，也不足以預警個人連敗。</p></div>
+<div><h3>前瞻驗證</h3><p>另一個近況模型沿用 2014 年上半年估得的係數，在 2015 年 1 月 1 日至 4 月 19 日未用過的 arena 對局上測試。按事先登記的 log loss 比較，短、中用時都優於評分基準。</p></div>
+<div><h3>推論限制</h3><p>我們看過測試結果後才決定只回看一局，並在中用時保留個人係數。這些選擇仍待前瞻驗證。信賴區間未校正多重比較，也未涵蓋重新訓練和選模的變動。</p></div>
+</div></section>
+<footer><b>資料來源　Lichess 公開對局資料庫</b><span class="references">模型依據　McCullagh (1980) · Glickman (1999, 2022) · Herbrich et al. (2006) · Gee et al. (2025)</span></footer></main></html>

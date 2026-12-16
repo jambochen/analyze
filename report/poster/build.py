@@ -53,23 +53,31 @@ cases = (("loss", "win", "W lost, B won"), ("win", "loss", "W won, B lost"), ("l
 marks = []
 description = []
 for i, speed in enumerate(speeds):
-    x0 = 152 + 92 * i
+    x0 = 161 + 93 * i
     marks.append(
         f'<text x="{x0}" y="16" text-anchor="middle" font-weight="bold">{speed}</text>'
-        f'<path d="M{x0},26 V118" stroke="#696e64" stroke-dasharray="3 3"/>'
-        f'<path d="M{x0 - 30},118 H{x0 + 30}" stroke="#696e64"/>'
-        f'<g text-anchor="middle" font-size="13"><text x="{x0 - 30}" y="134">−5</text><text x="{x0}" y="134">0</text><text x="{x0 + 30}" y="134">+5</text></g>'
+        f'<path d="M{x0},26 V138" stroke="#696e64" stroke-dasharray="3 3"/>'
+        f'<path d="M{x0 - 33},138 H{x0 + 33}" stroke="#696e64"/>'
+        f'<g text-anchor="middle" font-size="15"><text x="{x0 - 33}" y="157">−5</text><text x="{x0}" y="157">0</text><text x="{x0 + 33}" y="157">+5</text></g>'
     )
     for j, (previous, opponent, _) in enumerate(cases):
         pair = {r["model"]: float(r["expected_score"]) for r in scenarios if r["speed"] == speed and r["previous"] == previous and r["opponent_previous"] == opponent}
         change = 100 * (pair["recent"] - pair["baseline"])
-        y = 40 + 22 * j
-        marks.append(f'<rect x="{min(x0, x0 + 6 * change):.2f}" y="{y - 6}" width="{abs(6 * change):.2f}" height="12" fill="#283e35"/>')
-        description.append(f"{speed}, {cases[j][2]}: {change:+.1f} pp.")
+        color = "#35658A" if change > 0 else "#B56832" if change < 0 else "#696E64"
+        y = 41 + 27 * j
+        marks.append(f'<rect x="{min(x0, x0 + 6.6 * change):.2f}" y="{y - 8}" width="{abs(6.6 * change):.2f}" height="16" fill="{color}"/>')
+        precision = 3 if 0 < abs(change) < 0.005 else 2 if abs(change) < 1 else 1
+        label = f"{change:+.{precision}f}"
+        label_x = x0 + (24 if change < 0 else -24)
+        if abs(6.6 * change) < 1:
+            label_x = x0 - 30
+            marks.append(f'<circle cx="{x0 + 6.6 * change:.2f}" cy="{y}" r="2.5" fill="{color}"/>')
+        marks.append(f'<text x="{label_x}" y="{y+5}" text-anchor="middle" font-size="{15 if precision > 1 else 16}" font-weight="bold" fill="{color}">{label}</text>')
+        description.append(f"{speed}, {cases[j][2]}: {label} pp.")
 for j, (_, _, label) in enumerate(cases):
-    marks.append(f'<text x="110" y="{45 + 22 * j}" text-anchor="end">{label}</text>')
+    marks.append(f'<text x="{96 if j >= 2 else 106}" y="{46 + 27 * j}" text-anchor="end">{label}</text>')
 cells["scenario_plot"] = (
-    '<svg role="img" lang="en" aria-labelledby="scenario_plot-title scenario_plot-desc" viewBox="0 0 396 140"><title id="scenario_plot-title">Change in White\'s predicted score</title>'
+    '<svg role="img" lang="en" aria-labelledby="scenario_plot-title scenario_plot-desc" viewBox="0 0 396 162"><title id="scenario_plot-title">Change in White\'s predicted score</title>'
     f'<desc id="scenario_plot-desc">Recent minus rating-only model, percentage points, established players. {" ".join(description)}</desc>'
     + "".join(marks) + "</svg>"
 )
