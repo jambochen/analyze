@@ -110,7 +110,7 @@ for offset, rows in ((0, recent), (598, contrast("slope", "recent"))):
         )
     marks.append("</g>")
 cells["forest"] = (
-    '<svg lang="en" viewBox="0 0 1196 248" role="img"><title>Paired differences in score MSE and 95% confidence intervals</title>'
+    '<svg lang="en" viewBox="0 0 1196 248" role="img"><title>Paired differences in MSE and 95% confidence intervals</title>'
     '<path d="M0 43H1196 M0 214H1196 M598 0V214" stroke="#b6b4a6"/>'
     + "".join(marks) + "</svg>"
 )
