@@ -84,15 +84,14 @@
 <section><h2>時間序列交叉驗證</h2>
 <p>逐期延長訓練期，預測下一季的對局。</p>
 <div class="timeline" role="img" aria-label="2014 年，第一段以一至六月訓練，七至九月測試；第二段以一至九月訓練，十至十二月測試。"><div class="months"><b>2014 月份</b><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div><div class="months"><b>第一段</b><i style="grid-column:span 6">訓練</i><strong>測試</strong></div><div class="months"><b>第二段</b><i style="grid-column:span 9">訓練</i><strong>測試</strong></div></div>
-<p>每期沿用訓練時估得的模型，逐局更新評分與戰績。整體 MSE 依兩期所有測試紀錄等權計算。</p>
-<p class="note">估計信賴區間時，考慮同一棋手重複出賽造成的相關性，涵蓋期內及跨期對局。</p></section>
+<p>每期沿用訓練時估得的模型，逐局更新評分與戰績。整體 MSE 依兩期所有測試紀錄等權計算。</p></section>
 </div>
 
-<section class="model"><h2>單局得分預測模型</h2><div class="ladder"><div><h3>評分基準</h3><p>以 ordinal logistic regression 估計白方負、和、勝的機率。各模型以 {{imath:eta}} 表示白方優勢，切點間距隨雙方平均評分改變。</p><div class="eq">{{math:eta_0 = a(macron(r)) + (beta_1 + beta_2 x + beta_3 g(sigma)) d}}</div><p class="note">{{imath:d = (r_W - r_B) \/ 100}}，{{imath:macron(r)}} 為平均評分，{{imath:x = (macron(r) - 1500) \/ 100}}。{{imath:a(macron(r))}} 為同分時的先手優勢，{{imath:g(sigma)}} 隨評分不確定性（rating deviation, RD）增加而下降。</p></div>
-<div><h3>近況模型</h3><p>{{imath:h_W}}、{{imath:h_B}} 分別為白、黑方的同場上一局戰績。各期以 BIC 權衡配適與模型複雜度，比較評分基準及納入賽果、評分變動或兩者的模型。</p><div class="eq">{{math:eta_1 = eta_0 + f(h_W) - f(h_B)}}</div><p class="note">{{imath:f(h) = gamma_1 I("win") + gamma_2 I("draw") + gamma_3 Delta r}}（賽果與評分變動）<br>所有棋手共用係數，以負局為參考組。{{imath:Delta r}} 為相鄰兩局的局前評分變動（每 100 分為一單位）。</p></div>
+<section class="model"><h2>單局得分預測模型</h2><div class="ladder"><div><h3>評分基準</h3><p>以 ordinal logistic regression 估計白方負、和、勝的機率。各模型以 {{imath:eta}} 表示白方優勢，切點間距隨雙方平均評分改變。</p><div class="eq">{{math:eta_0 = a(x) + (beta_1 + beta_2 x + beta_3 g(sigma)) d}}</div><p class="note">{{imath:d = r_W - r_B}}，{{imath:macron(r)}} 為平均評分，{{imath:x = macron(r) - 1500}}。{{imath:a(x)}} 為同分時的先手優勢，{{imath:g(sigma)}} 隨評分不確定性（rating deviation, RD）增加而下降。</p></div>
+<div><h3>近況模型</h3><p>{{imath:h_W}}、{{imath:h_B}} 分別為白、黑方的同場上一局戰績。各期以 BIC 權衡配適與模型複雜度，比較評分基準及納入賽果、評分變動或兩者的模型。</p><div class="eq">{{math:eta_1 = eta_0 + f(h_W) - f(h_B)}}</div><p class="note">{{imath:f(h) = gamma_1 I("win") + gamma_2 I("draw") + gamma_3 Delta r}}（賽果與評分變動）<br>所有棋手共用係數，以負局為參考組。{{imath:Delta r}} 為相鄰兩局的局前評分變動。</p></div>
 <div><h3>棋手差異模型</h3><p>廣義線性混合模型（GLMM）的固定效應 {{imath:eta_F}} 同時納入賽果與評分變動，並與各棋手的隨機截距及斜率聯合估計。</p><div class="eq">{{math:eta_H = eta_F + (a_i + b_i t_i) - (a_j + b_j t_j)}}</div><p class="note">{{imath:(a_k, b_k)^T bar.v Sigma tilde.op cal(N)_2 (bold(0), Sigma)}}，{{imath:k}} 為棋手編號，{{imath:Sigma}} 為共變異數矩陣。{{imath:i}}、{{imath:j}} 分別代表白、黑方。{{imath:t_k}} 為上一局獲勝指標減去該棋手在同一用時下的局前累積勝率。</p></div></div>
 <div class="definitions">
-<div><b>先手優勢</b>{{math:a(macron(r)) = alpha_0 + alpha_1 x + alpha_2 x^2}}</div>
+<div><b>先手優勢</b>{{math:a(x) = alpha_0 + alpha_1 x + alpha_2 x^2}}</div>
 <div><b>Glicko 衰減函數</b>{{math:g(sigma) = (1 + 3 q^2 sigma^2 \/ pi^2)^(-1\/2), quad q = (ln 10) \/ 400}}{{math:sigma^2 = "RD"_W^2 + "RD"_B^2}}</div>
 </div></section>
 
