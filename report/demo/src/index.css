@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--paper);
+  --color-muted: #ece7d9;
+  --color-muted-foreground: #545d53;
+  --color-accent: #e6e0ce;
+  --color-accent-foreground: var(--ink);
+  --color-border: #c9c4b4;
+  --color-input: #7d8279;
+  --color-ring: #253e34;
+  --color-popover: var(--paper);
+  --color-popover-foreground: var(--ink);
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+}
+:root { --paper: #faf6ea; --ink: #253e34; --red: #a13927; --green: #3d7a56; --gold: #f4d092; --muted: #545d53; --rule: #c9c4b4; color: var(--ink); background: var(--paper); font-family: 'Noto Sans CJK TC', sans-serif; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 17px; line-height: 1.55; }
+main { max-width: 1440px; margin: auto; padding: 22px 44px 0; }
+h1,h2,h3,p,ol,ul { margin: 0; }
+h1,h2,h3 { font-family: 'Noto Serif CJK TC', serif; font-weight: 900; text-wrap: balance; }
+h1 { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.25; letter-spacing: -.035em; white-space: nowrap; }
+h1 em { font-style: normal; color: var(--red); }
+h2 { font-size: 24px; line-height: 1.35; } h3 { font-size: 18px; }
+.note { font-size: 15px; color: var(--muted); }
+
+header { border-top: 3px solid var(--ink); padding-top: 12px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.control { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.control-label { font-size: 16px; color: var(--muted); }
+.policy-control { margin-bottom: 16px; }
+[data-slot='toggle-group'] { flex-wrap: wrap; gap: 0; border: 1px solid #7d8279; width: fit-content; }
+[data-slot='toggle-group-item'] { border-radius: 0; padding: 8px 13px; min-height: 44px; height: auto; font-size: 16px; gap: 7px; }
+[data-slot='toggle-group-item'][data-state='on'] { background: var(--ink); color: var(--paper); }
+[data-slot='toggle-group-item'][data-pending] { box-shadow: inset 0 -3px 0 var(--red); }
+.mine { font-size: 13px; border: 1px solid currentColor; padding: 0 6px; font-weight: 700; }
+[data-slot='button'] { border-radius: 0; min-height: 44px; height: auto; padding: 10px 20px; box-shadow: none; font-size: 17px; cursor: pointer; }
+button { font-family: inherit; }
+kbd { font: inherit; font-size: 13px; border: 1px solid currentColor; padding: 0 5px; line-height: 1.5; opacity: .8; }
+.status-line { margin: 10px 0 12px; font-size: 16px; color: var(--muted); min-height: 1.55em; }
+.confirm { color: var(--red); font-weight: 700; }
+
+.workspace { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr); gap: 40px; align-items: start; }
+.round,.summary { border-top: 2px solid var(--ink); padding-top: 10px; min-width: 0; }
+.round-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.steps { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 0; list-style: none; font-size: 16px; color: var(--muted); }
+.steps [aria-current] { color: var(--ink); font-weight: 700; }
+.drawn { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 每局一列：白方、對手、白方預測得分的位置。點從原配移到重配，位移就是這次重配的效果。 */
+.pairs { margin-top: 6px; }
+.pair-row { display: grid; grid-template-columns: 8.5rem 11.5rem 10rem minmax(0, 1fr); gap: 16px; align-items: center; min-height: 38px; border-bottom: 1px solid #e6e1d2; }
+.pair-row.axis { min-height: 50px; align-items: end; padding-bottom: 6px; border-bottom: 1px solid var(--rule); font-size: 15px; color: var(--muted); }
+.pair-row.axis > span:not(.track-head) { display: flex; align-items: center; gap: 6px; }
+.pawn { width: 16px; height: 21px; color: var(--ink); }
+.who { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.who b { font-size: 19px; font-weight: 600; }
+.who s { color: var(--muted); font-size: 15px; }
+.who small { font-size: 13px; color: var(--muted); margin-left: 2px; }
+.track, .track-head { position: relative; height: 26px; margin: 0 10px; }
+.track-head { height: 40px; }
+.track-head i { position: absolute; top: 0; transform: translateX(-50%); font-style: normal; font-size: 13px; }
+.track-head b { position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); font-weight: 400; font-size: 13px; white-space: nowrap; }
+.band { position: absolute; top: 0; bottom: 0; left: 25%; width: 50%; background: #ece5cf; }
+.band::after { content: ''; position: absolute; top: -4px; bottom: -4px; left: 50%; border-left: 1px dashed var(--muted); }
+.track .span { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--ink); opacity: .5; }
+.dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--ink); transition: left 520ms cubic-bezier(.16, 1, .3, 1), background-color 200ms ease-out; }
+.dot.out { background: var(--red); }
+/* 歷史相近對局用細刻記號，與模型的圓點分開；兩者重合時仍看得見。 */
+.hist { position: absolute; top: -3px; bottom: -3px; width: 4px; margin-left: -2px; background: #8a5a1c; transition: left 520ms cubic-bezier(.16, 1, .3, 1); }
+.outcome { display: flex; flex-direction: column; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.outcome b { font-size: 17px; font-weight: 600; }
+.outcome b.model { font-weight: 500; color: var(--muted); }
+.outcome span { font-size: 13px; color: var(--muted); }
+[data-step='2'] .outcome b { color: #8a5a1c; }
+.outcome-head { font-size: 15px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; font-size: 15px; }
+.legend i { display: inline-block; vertical-align: -2px; margin-right: 6px; }
+.key-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+.key-hist { width: 3px; height: 15px; background: #8a5a1c; }
+.key-band { width: 22px; height: 12px; background: #ece5cf; }
+.round > .legend + .note { margin-top: 4px; }
+.dot.ghost { background: var(--paper); border: 2px solid #7d8279; transition: none; }
+.round > .note { margin-top: 10px; }
+
+.advance { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 14px; padding: 12px 0 max(12px, env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--rule); }
+[data-step='1'] .advance [data-slot='button']:first-child { background: var(--ink); }
+
+.summary table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
+.summary th, .summary td { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 16px; }
+.summary thead th { font-size: 14px; color: var(--muted); font-weight: 400; text-align: right; }
+.summary tbody th { text-align: left; font-weight: 500; }
+.summary td { text-align: right; width: 4.6em; }
+.summary td.better { color: var(--green); font-weight: 700; }
+.summary td.worse { color: var(--red); font-weight: 700; }
+.summary h3 { margin-top: 4px; }
+.summary > .note { margin: 8px 0 18px; }
+.caveats { border-top: 1px solid var(--rule); padding-top: 10px; }
+.caveats ul { padding-left: 1.1em; margin-top: 6px; }
+.caveats li { font-size: 15px; color: var(--muted); margin-top: 4px; }
+.caveats li b { color: var(--ink); font-weight: 600; }
+.empty { color: var(--muted); }
+.exhausted { padding: 60px 0; } .exhausted p { margin: 14px 0; }
+footer { border-top: 2px solid var(--ink); margin-top: 28px; padding: 10px 0 18px; color: var(--muted); font-size: 14px; } footer p + p { margin-top: 4px; }
+::selection { background: var(--gold); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+* { scrollbar-color: #aaa995 var(--paper); }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation: none !important; transition: none !important; } }
+@media (max-width: 1100px) {
+  main { padding: 20px 24px 0; }
+  .workspace { gap: 24px; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); }
+  .speed-cn { display: none; }
+  .pair-row { grid-template-columns: 7rem 9.5rem 8.5rem minmax(0, 1fr); gap: 10px; }
+  .who small { display: none; }
+}
+@media (max-width: 760px) {
+  main { padding: 16px 16px 0; }
+  h1 { font-size: 30px; }
+  .workspace { grid-template-columns: 1fr; gap: 30px; }
+  .round-head { flex-wrap: wrap; }
+  /* 手機寬度下勝率欄只留主數字，局數與和局率靠滑鼠提示與表格。 */
+  .pair-row { grid-template-columns: 3.4rem 6.2rem 4.2rem minmax(0, 1fr); gap: 4px; }
+  .outcome span, .outcome-head { display: none; }
+  .track-head b { white-space: normal; text-align: center; width: 100%; line-height: 1.2; }
+  .track-head { height: 48px; }
+  .outcome b { font-size: 14px; }
+  .who b { font-size: 16px; } .who s { font-size: 13px; }
+  .track, .track-head { margin: 0 6px; }
+  [data-slot='toggle-group-item'] { padding: 8px 10px; font-size: 15px; }
+}
